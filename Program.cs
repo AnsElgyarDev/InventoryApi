@@ -38,11 +38,6 @@ app.MapGet("/api/config-check", () => Results.Ok(new
     apiKeyLength = apiKey?.Length ?? 0
 }));
 
-app.MapGet("/api/boom", () =>
-{
-    throw new InvalidOperationException("test failure");
-});
-
 app.MapGet("/api/products", async (AppDbContext db) =>
     await db.Products.AsNoTracking().ToListAsync());
 
